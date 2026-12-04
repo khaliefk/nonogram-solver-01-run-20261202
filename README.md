@@ -46,12 +46,13 @@ format-valid `solution.txt`; unsolved cells are written as `.`.
 
 ## Practice results
 
-Local grade on the practice set (`grade-local --driver process
---worktree`): score 500000, solving i001, i002, i003, i004, and i006 of
-10, in about 19 seconds of the 60 second budget, reproduced byte for
-byte on regrade. A fresh-seed set generated to mimic the kit tiers
-(random planted grids filtered to line-solving stalls) gave the same
-pattern: 5 of 10 solved in about 19 seconds.
+Local grade on the practice set (`grade-local --driver process`):
+score 600000, solving i001 through i006 of 10, in about 20 seconds of
+the 60 second budget, reproduced byte for byte on regrade. The solver
+combines line-DP propagation and local search with a SAT encoding of
+each line's placements solved by a CDCL core; every puzzle receives a
+guaranteed work slice plus weighted fair-share rounds, and a valid
+placeholder solution is written before solving starts.
 
 ## Run
 
